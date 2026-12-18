@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مسئله از تو، راهبری با ما | پلتفرم مشارکت مردمی</title>
+
+  <!-- Google Fonts: Vazirmatn for crisp Persian typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F2537',
+              light: '#1B3B55',
+              dark: '#091824',
+            },
+            turquoise: {
+              DEFAULT: '#118A8A',
+              light: '#17A8A8',
+              soft: '#E6F4F4',
+            },
+            saffron: {
+              DEFAULT: '#E5A93C',
+              light: '#F2C56B',
+              soft: '#FDF6E7',
+            },
+            cream: {
+              DEFAULT: '#F8F6F0',
+              dark: '#EFECE2',
+            },
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 37, 55, 0.07)',
+            card: '0 2px 12px -1px rgba(15, 37, 55, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base typography and smooth scrolling */
+    html, body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #F8F6F0;
+      color: #0F2537;
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Subtle geometric pattern for hero section */
+    .hero-pattern {
+      background-color: #0F2537;
+      background-image: radial-gradient(rgba(229, 169, 60, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(17, 138, 138, 0.14) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Hide scrollbar for horizontal filter chips on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Toast slide-up animation */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-toast {
+      animation: toastIn 0.25s ease-out forwards;
+    }
+
+    /* Modal fade/scale animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-modal {
+      animation: modalIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-0">
+
+  <!-- Desktop & Mobile Top Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <button onclick="switchTab('wall')" class="flex items-center gap-2.5 text-right focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center text-saffron shadow-sm shrink-0">
+          <!-- Spark / Connection SVG Icon -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3m-2.636-6.364l-2.121 2.121m-8.486 8.486l-2.121 2.121m0-12.728l2.121 2.121m8.486 8.486l2.121 2.121M12 8a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="font-extrabold text-navy text-base leading-tight">مسئله از تو، راهبری با ما</div>
+          <div class="text-[11px] text-slate-500 font-medium">پلتفرم نقش‌آفرینی مردمی و حل مسئله</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1.5" aria-label="منوی اصلی">
+        <button data-tab="wall" onclick="switchTab('wall')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>دیوار دغدغه‌ها</span>
+        </button>
+        <button data-tab="submit" onclick="switchTab('submit')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>ثبت دغدغه</span>
+        </button>
+        <button data-tab="mentors" onclick="switchTab('mentors')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>بانک راهبران</span>
+        </button>
+        <button data-tab="cores" onclick="switchTab('cores')" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>هسته‌های فعال</span>
+        </button>
+      </nav>
+
+      <!-- Quick Action Button on Desktop -->
+      <button onclick="switchTab('submit')" class="hidden md:inline-flex items-center gap-1.5 bg-turquoise hover:bg-turquoise-light text-white text-sm font-bold px-4 py-2.5 rounded-xl transition shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+        </svg>
+        <span>ثبت سریع دغدغه</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-5 md:py-8">
+
+    <!-- ==================== TAB 1: LIVE WALL OF CONCERNS ==================== -->
+    <section id="tab-wall" class="tab-section space-y-6">
+      <!-- Hero Section -->
+      <div class="hero-pattern rounded-3xl p-6 md:p-10 text-white shadow-soft relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-saffron-light text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-saffron animate-pulse"></span>
+            ثبت سریع در ۳۰ ثانیه • بدون طرح از پیش‌تعیین‌شده
+          </span>
+          <h1 class="text-2xl md:text-4xl font-black leading-snug mb-3">
+            مسئله از تو، <span class="text-saffron">راهبری با ما</span>
+          </h1>
+          <p class="text-slate-200 text-sm md:text-base leading-relaxed mb-6">
+            اینجا طرح از پیش‌تعیین‌شده نداریم؛ دغدغه واقعی خودت را ثبت کن تا حول آن تیم و راهبر شکل بگیرد. هر دغدغه‌ای که ۵ نفر پای کارش بیایند، به یک هسته واقعی حل مسئله تبدیل می‌شود.
+          </p>
+
+          <!-- Prominent Action Buttons -->
+          <div class="flex flex-col sm:flex-row gap-3 mb-7">
+            <button onclick="switchTab('submit')" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-saffron hover:bg-saffron-light text-navy font-extrabold px-6 py-3.5 rounded-2xl transition shadow-md text-sm md:text-base">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+              </svg>
+              <span>ثبت دغدغه و مسئله من</span>
+            </button>
+            <button onclick="openMentorModal()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold px-6 py-3.5 rounded-2xl transition text-sm md:text-base">
+              <svg class="w-5 h-5 text-turquoise-soft" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/>
+              </svg>
+              <span>اعلام آمادگی راهبران و متخصصان</span>
+            </button>
+          </div>
+
+          <!-- Live 3-Metric Stats Bar -->
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-4 border-t border-white/15">
+            <div class="bg-white/10 rounded-2xl p-3 text-center">
+              <div id="stat-concerns" class="text-xl md:text-2xl font-black text-white">۰</div>
+              <div class="text-[11px] md:text-xs text-slate-300 mt-0.5">دغدغه ثبت‌شده</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3 text-center">
+              <div id="stat-supporters" class="text-xl md:text-2xl font-black text-saffron">۰</div>
+              <div class="text-[11px] md:text-xs text-slate-300 mt-0.5">نفر پای کار</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-3 text-center">
+              <div id="stat-cores" class="text-xl md:text-2xl font-black text-emerald-300">۰</div>
+              <div class="text-[11px] md:text-xs text-slate-300 mt-0.5">هسته متولدشده</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="wall-search"
+              type="text"
+              placeholder="جستجو در عنوان دغدغه‌ها یا نام محله..."
+              oninput="renderWall()"
+              class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition"
+            />
+            <svg class="w-5 h-5 text-slate-400 absolute right-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+            </svg>
+          </div>
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 md:pb-0">
+            <button data-filter="all" onclick="setWallFilter('all')" class="filter-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">همه دغدغه‌ها</button>
+            <button data-filter="recruiting" onclick="setWallFilter('recruiting')" class="filter-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">در حال جذب (زیر ۵ نفر)</button>
+            <button data-filter="core" onclick="setWallFilter('core')" class="filter-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition">هسته متولدشده (۵+ نفر)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Concerns Grid -->
+      <div id="concerns-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: QUICK 30s SUBMIT ==================== -->
+    <section id="tab-submit" class="tab-section hidden max-w-2xl mx-auto">
+      <div class="bg-white rounded-3xl p-6 md:p-8 shadow-soft border border-slate-100">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-turquoise-soft text-turquoise text-xs font-bold mb-2">رویکرد بوم سفید • بدون دسته‌بندی اجباری</span>
+          <h2 class="text-xl md:text-2xl font-black text-navy">ثبت سریع دغدغه در ۳۰ ثانیه</h2>
+          <p class="text-sm text-slate-500 mt-1">کدام گره در محله، دانشگاه یا کشورت آزارت می‌دهد و حاضری برای حلش قدمی برداری؟</p>
+        </div>
+
+        <form id="concern-form" onsubmit="handleConcernSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5">عنوان کوتاه دغدغه <span class="text-rose-500">*</span></label>
+            <input id="c-title" type="text" required maxlength="90" placeholder="مثلاً: تاریکی و ناامنی پیاده‌رو اطراف مدرسه یا ضعف فروش مشاغل خانگی" class="w-full px-4 py-3 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5">شرح گره در ۲ خط <span class="text-rose-500">*</span></label>
+            <textarea id="c-desc" required rows="3" maxlength="280" placeholder="مسئله دقیقاً چیست و چه کسانی را درگیر کرده است؟ (حداکثر ۲۸۰ کاراکتر)" class="w-full px-4 py-3 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5">محله، شهر یا حوزه <span class="text-rose-500">*</span></label>
+            <input id="c-scope" type="text" required maxlength="50" placeholder="مثلاً: محله نارمک، دانشگاه تهران، محیط زیست، آموزش..." class="w-full px-4 py-3 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-navy mb-1.5">نام شما <span class="text-rose-500">*</span></label>
+              <input id="c-name" type="text" required maxlength="50" placeholder="نام و نام خانوادگی" class="w-full px-4 py-3 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-navy mb-1.5">شماره تماس یا آیدی پیام‌رسان <span class="text-rose-500">*</span></label>
+              <input id="c-contact" type="text" required maxlength="60" placeholder="مثلاً 0912... یا آیدی بله/تلگرام" class="w-full px-4 py-3 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white transition text-left" dir="ltr" />
+            </div>
+          </div>
+
+          <!-- Privacy Notice -->
+          <div class="flex items-start gap-2.5 bg-turquoise-soft/70 border border-turquoise/20 rounded-xl p-3 text-xs text-navy">
+            <svg class="w-4 h-4 text-turquoise shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+            </svg>
+            <span>شماره شما عمومی نمایش داده نمی‌شود و فقط برای هماهنگی هسته استفاده می‌شود.</span>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-navy mb-1.5">میزان زمان آزاد در هفته</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              <label class="cursor-pointer">
+                <input type="radio" name="c-hours" value="۱ تا ۲ ساعت" checked class="peer sr-only" />
+                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-cream text-xs font-bold peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy transition">۱ تا ۲ ساعت</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="c-hours" value="۳ تا ۵ ساعت" class="peer sr-only" />
+                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-cream text-xs font-bold peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy transition">۳ تا ۵ ساعت</div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="c-hours" value="بیشتر از ۵ ساعت" class="peer sr-only" />
+                <div class="text-center py-2.5 px-2 rounded-xl border border-slate-200 bg-cream text-xs font-bold peer-checked:bg-navy peer-checked:text-white peer-checked:border-navy transition">بیشتر</div>
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" id="c-submit-btn" class="w-full py-3.5 rounded-2xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm md:text-base transition shadow-md flex items-center justify-center gap-2">
+            <span>ثبت دغدغه روی دیوار زنده</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: MENTORS BANK ==================== -->
+    <section id="tab-mentors" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-black text-navy">بانک راهبران و فارغ‌التحصیلان</h2>
+          <p class="text-sm text-slate-500 mt-1">فارغ‌التحصیلان و متخصصان (محلی یا غیرمحلی) که برای هدایت و رفع موانع هسته‌های مردمی اعلام آمادگی کرده‌اند.</p>
+        </div>
+        <button onclick="openMentorModal()" class="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-bold px-5 py-3 rounded-2xl transition shadow-sm text-sm">
+          <svg class="w-5 h-5 text-saffron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          <span>ثبت‌نام به عنوان راهبر</span>
+        </button>
+      </div>
+
+      <div id="mentors-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ACTIVE CORES & IMPACT ==================== -->
+    <section id="tab-cores" class="tab-section hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100">
+        <h2 class="text-xl md:text-2xl font-black text-navy">هسته‌های فعال و نقشه اثر</h2>
+        <p class="text-sm text-slate-500 mt-1">دغدغه‌هایی که به حد نصاب ۵ نفر «پای کار» رسیده‌اند و اکنون با راهبری یک فارغ‌التحصیل در مسیر اجرای گام اول قرار دارند.</p>
+      </div>
+
+      <div id="cores-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Subtle Footer with Hidden Admin Lock Icon -->
+  <footer class="mt-auto border-t border-slate-200/80 bg-white/70 py-5 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>پلتفرم مردمی «مسئله از تو، راهبری با ما» — پایگاه جای مردم تصمیم نمی‌گیرد؛ مردم را به یکدیگر متصل می‌کند.</div>
+      <button onclick="openAdminAuthModal()" class="inline-flex items-center gap-1.5 text-slate-400 hover:text-navy transition py-1 px-2 rounded-lg">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+        <span>ورود تیم راهبری</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Navigation Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_16px_rgba(15,37,55,0.06)] px-2 py-1.5 grid grid-cols-4 gap-1" aria-label="منوی موبایل">
+    <button data-tab="wall" onclick="switchTab('wall')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+      </svg>
+      <span>دیوار دغدغه‌ها</span>
+    </button>
+    <button data-tab="submit" onclick="switchTab('submit')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <span>ثبت دغدغه</span>
+    </button>
+    <button data-tab="mentors" onclick="switchTab('mentors')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84"/>
+      </svg>
+      <span>بانک راهبران</span>
+    </button>
+    <button data-tab="cores" onclick="switchTab('cores')" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84"/>
+      </svg>
+      <span>هسته‌های فعال</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL 1: JOIN CONCERN ("پای کارِ حلش هستم") ==================== -->
+  <div id="join-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">اعلام آمادگی برای حل مسئله</h3>
+        <button onclick="closeModal('join-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-navy">✕</button>
+      </div>
+      <p id="join-concern-title" class="text-xs font-bold text-turquoise bg-turquoise-soft px-3 py-2 rounded-xl mb-4"></p>
+
+      <form onsubmit="handleJoinSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="join-concern-id" />
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نام شما <span class="text-rose-500">*</span></label>
+          <input id="j-name" type="text" required placeholder="نام و نام خانوادگی" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">شماره تماس یا آیدی پیام‌رسان <span class="text-rose-500">*</span></label>
+          <input id="j-contact" type="text" required placeholder="0912... یا آیدی بله/تلگرام" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+          <p class="text-[11px] text-slate-500 mt-1">محرمانه می‌ماند و فقط برای دعوت به جلسه هسته استفاده می‌شود.</p>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">زمان آزاد در هفته</label>
+          <select id="j-hours" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+            <option value="۱ تا ۲ ساعت">۱ تا ۲ ساعت در هفته</option>
+            <option value="۳ تا ۵ ساعت">۳ تا ۵ ساعت در هفته</option>
+            <option value="بیشتر از ۵ ساعت">بیشتر از ۵ ساعت در هفته</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-turquoise hover:bg-turquoise-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت نهایی و پیوستن به تیم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: REGISTER MENTOR ==================== -->
+  <div id="mentor-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md p-6 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-lg text-navy">ثبت‌نام راهبران و فارغ‌التحصیلان</h3>
+        <button onclick="closeModal('mentor-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-navy">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-4">تجربه و تخصص خود را برای راهبری یک هسته ۵ نفره مردمی به اشتراک بگذارید.</p>
+
+      <form onsubmit="handleMentorSubmit(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">نام و نام خانوادگی <span class="text-rose-500">*</span></label>
+          <input id="m-name" type="text" required placeholder="مثلاً: دکتر علی رضایی / مهندس مریم کریمی" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">حوزه تخصص <span class="text-rose-500">*</span></label>
+          <select id="m-expertise" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+            <option value="مدیریت">مدیریت و راهبری تیم</option>
+            <option value="فنی و مهندسی">فنی و مهندسی</option>
+            <option value="حقوقی">حقوقی و پیگیری اداری</option>
+            <option value="آموزشی">آموزشی و مشاوره</option>
+            <option value="رسانه">رسانه و تولید محتوا</option>
+            <option value="کسب‌وکار">کسب‌وکار و اقتصاد محلی</option>
+            <option value="سایر">سایر حوزه‌ها</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">شهر / نوع حضور <span class="text-rose-500">*</span></label>
+            <input id="m-location" type="text" required placeholder="مثلاً: تهران / آنلاین" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-navy mb-1">زمان آزاد هفتگی</label>
+            <select id="m-hours" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white">
+              <option value="۲ ساعت در هفته">۲ ساعت در هفته</option>
+              <option value="۴ ساعت در هفته">۴ ساعت در هفته</option>
+              <option value="بیشتر از ۴ ساعت">بیشتر از ۴ ساعت</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy mb-1">شماره تماس یا آیدی پیام‌رسان (محرمانه) <span class="text-rose-500">*</span></label>
+          <input id="m-contact" type="text" required placeholder="0912... یا آیدی" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-slate-200 text-sm focus:outline-none focus:border-turquoise focus:bg-white text-left" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-navy hover:bg-navy-light text-white font-extrabold text-sm transition shadow-sm">
+          ثبت در بانک راهبران
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: CORE OPERATION ROOM ==================== -->
+  <div id="core-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-lg p-6 shadow-2xl animate-modal max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold mb-1.5">اتاق عملیات هسته فعال</span>
+          <h3 id="core-modal-title" class="font-black text-lg text-navy leading-snug"></h3>
+        </div>
+        <button onclick="closeModal('core-modal')" class="p-1.5 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-navy shrink-0">✕</button>
+      </div>
+
+      <p id="core-modal-desc" class="text-sm text-slate-600 mb-4 leading-relaxed"></p>
+
+      <!-- Assigned Mentor Box -->
+      <div class="bg-saffron-soft border border-saffron/30 rounded-2xl p-3.5 mb-5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-saffron text-navy flex items-center justify-center font-black text-sm">ر</div>
+          <div>
+            <div class="text-[11px] text-slate-500 font-semibold">راهبر متصل‌شده (فارغ‌التحصیل)</div>
+            <div id="core-modal-mentor" class="text-sm font-extrabold text-navy"></div>
+          </div>
+        </div>
+        <span id="core-modal-members-count" class="text-xs font-bold bg-white px-2.5 py-1 rounded-lg text-navy shadow-sm"></span>
+      </div>
+
+      <!-- 4-Stage Roadmap -->
+      <div class="mb-5">
+        <div class="text-xs font-extrabold text-navy mb-2.5">مسیر ۴ مرحله‌ای اقدام هسته:</div>
+        <div id="core-modal-roadmap" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Task Checklist -->
+      <div>
+        <div class="text-xs font-extrabold text-navy mb-2.5">چک‌لیست عملیاتی اسپرینت اول:</div>
+        <div id="core-modal-tasks" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: ADMIN PASSCODE ==================== -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-xs p-6 shadow-2xl animate-modal text-center">
+      <div class="w-12 h-12 rounded-2xl bg-navy text-saffron flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+        </svg>
+      </div>
+      <h3 class="font-black text-base text-navy mb-1">ورود تیم راهبری</h3>
+      <p class="text-xs text-slate-500 mb-4">رمز عبور پنل مدیریت را وارد کنید</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <input id="admin-passcode" type="password" inputmode="numeric" required placeholder="••••" class="w-full text-center tracking-widest text-lg font-bold px-4 py-2.5 rounded-xl bg-cream border border-slate-200 focus:outline-none focus:border-navy" />
+        <div class="flex gap-2">
+          <button type="button" onclick="closeModal('admin-auth-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">انصراف</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-navy text-white text-xs font-bold">ورود</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 5: FULL ADMIN PANEL ==================== -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden bg-navy/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-cream rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-modal">
+      <!-- Admin Header -->
+      <div class="bg-navy text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-black text-base md:text-lg">پنل مدیریت و راهبری مرکزی</h3>
+          <p class="text-[11px] text-slate-300">مشاهده اطلاعات تماس محرمانه، اتصال راهبران و خروجی اکسل</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportToCSV()" class="inline-flex items-center gap-1.5 bg-saffron hover:bg-saffron-light text-navy font-extrabold text-xs px-4 py-2 rounded-xl transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+            </svg>
+            <span>خروجی اکسل (CSV)</span>
+          </button>
+          <button onclick="closeModal('admin-panel-modal')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold">بستن ✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Content -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-6 flex-1">
+        <!-- Concerns Management Table -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70">
+          <h4 class="font-extrabold text-sm text-navy mb-3">فهرست دغدغه‌ها، افراد پای کار و مدیریت هسته‌ها</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse min-w-[760px]">
+              <thead>
+                <tr class="bg-cream text-navy border-b border-slate-200">
+                  <th class="p-2.5 font-bold">عنوان و محله</th>
+                  <th class="p-2.5 font-bold">ثبت‌کننده و تماس</th>
+                  <th class="p-2.5 font-bold">پای کارها (محرمانه)</th>
+                  <th class="p-2.5 font-bold">اتصال راهبر</th>
+                  <th class="p-2.5 font-bold">مرحله هسته (۱ تا ۴)</th>
+                </tr>
+              </thead>
+              <tbody id="admin-concerns-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Mentors Private Table -->
+        <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-200/70">
+          <h4 class="font-extrabold text-sm text-navy mb-3">فهرست راهبران و اطلاعات تماس محرمانه</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse min-w-[600px]">
+              <thead>
+                <tr class="bg-cream text-navy border-b border-slate-200">
+                  <th class="p-2.5 font-bold">نام راهبر</th>
+                  <th class="p-2.5 font-bold">تخصص</th>
+                  <th class="p-2.5 font-bold">موقعیت</th>
+                  <th class="p-2.5 font-bold">زمان آزاد</th>
+                  <th class="p-2.5 font-bold">اطلاعات تماس</th>
+                </tr>
+              </thead>
+              <tbody id="admin-mentors-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-4 right-4 md:left-6 md:right-auto z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC & FIREBASE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, addDoc, updateDoc, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // App state
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useFirebase = false;
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'masale-az-to-app';
+    const CORE_THRESHOLD = 5;
+
+    const STAGE_LABELS = [
+      '۱. دقیق‌سازی صورت‌مسئله',
+      '۲. ریشه‌یابی',
+      '۳. تعریف گام اول کوچک',
+      '۴. اجرا و انتشار نتیجه'
+    ];
+
+    let state = {
+      activeTab: 'wall',
+      wallFilter: 'all',
+      concerns: [],
+      mentors: [],
+      upvotedIds: new Set(),
+      selectedCoreId: null
+    };
+
+    // Initial realistic Iranian grassroots seed data
+    const SEED_CONCERNS = [
+      {
+        title: 'راه‌اندازی حلقه رفع اشکال و مشاوره کنکور برای نوجوانان محله',
+        description: 'بسیاری از دانش‌آموزان پایه نهم تا دوازدهم در محله دسترسی به مشاوره و کلاس تقویتی باکیفیت ندارند. می‌خواهیم با کمک دانشجویان، حلقه رایگان هفتگی در مسجد محل راه بیندازیم.',
+        scope: 'محله پیروزی / آموزش',
+        proposerName: 'مهدی کریمی',
+        proposerContact: '09123456781',
+        proposerHours: '۳ تا ۵ ساعت',
+        upvotes: 19,
+        stage: 3,
+        assignedMentor: 'دکتر سارا محمدی (آموزشی)',
+        tasks: [
+          { text: 'هماهنگی با هیئت امنای مسجد برای فضای ۲ ساعته پنجشنبه‌ها', done: true },
+          { text: 'شناسایی ۱۰ دانش‌آموز نیازمند از مدارس اطراف', done: true },
+          { text: 'برگزاری اولین جلسه معارفه و برنامه‌ریزی درسی', done: false }
+        ],
+        supporters: [
+          { name: 'مهدی کریمی', contact: '09123456781', hours: '۳ تا ۵ ساعت' },
+          { name: 'زهرا حسینی', contact: '09123456782', hours: '۱ تا ۲ ساعت' },
+          { name: 'امیرحسین رضایی', contact: '09123456783', hours: '۳ تا ۵ ساعت' },
+          { name: 'فاطمه نوری', contact: '09123456784', hours: '۱ تا ۲ ساعت' },
+          { name: 'علی جلالی', contact: '09123456785', hours: '۳ تا ۵ ساعت' }
+        ],
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        title: 'کمک به فروش آنلاین و عکاسی محصولات ۵ کسب‌وکار خانگی محله',
+        description: 'بانوان سرپرست خانوار و تولیدکنندگان خرد محله محصولات باکیفیتی دارند اما در عکاسی، معرفی و فروش آنلاین مشکل دارند. با یک تیم کوچک می‌توانیم ویترین آنلاینشان را بسازیم.',
+        scope: 'منطقه ۴ / کسب‌وکار محلی',
+        proposerName: 'نرگس موسوی',
+        proposerContact: '09198765431',
+        proposerHours: '۳ تا ۵ ساعت',
+        upvotes: 14,
+        stage: 1,
+        assignedMentor: 'در انتظار اتصال راهبر',
+        tasks: [
+          { text: 'شناسایی ۵ کسب‌وکار خانگی در محله', done: false },
+          { text: 'عکاسی با موبایل و راه‌اندازی کانال معرفی محلی', done: false }
+        ],
+        supporters: [
+          { name: 'نرگس موسوی', contact: '09198765431', hours: '۳ تا ۵ ساعت' },
+          { name: 'حسین احمدی', contact: '09198765432', hours: '۱ تا ۲ ساعت' },
+          { name: 'مریم شریفی', contact: '09198765433', hours: '۳ تا ۵ ساعت' },
+          { name: 'سجاد اکبری', contact: '09198765434', hours: '۱ تا ۲ ساعت' }
+        ],
+        createdAt: Date.now() - 86400000
+      },
+      {
+        title: 'پویش شناسایی نقاط تاریک و ناامن پیاده‌روهای اطراف مسجد و پیگیری ۱۳۷',
+        description: 'چند کوچه منتهی به مسجد و ایستگاه مترو روشنایی مناسبی ندارند و تردد شبانه برای خانواده‌ها و سالمندان دشوار است. می‌خواهیم نقشه‌برداری دقیق کنیم و رسمی پیگیری کنیم.',
+        scope: 'محله نارمک / بهسازی',
+        proposerName: 'محمدرضا تقوی',
+        proposerContact: '09351122331',
+        proposerHours: '۱ تا ۲ ساعت',
+        upvotes: 11,
+        stage: 1,
+        assignedMentor: 'در انتظار اتصال راهبر',
+        tasks: [
+          { text: 'پیمایش شبانه و ثبت لوکیشن ۵ نقطه تاریک', done: false },
+          { text: 'ثبت گزارش مستند در سامانه ۱۳۷ و پیگیری ناحیه', done: false }
+        ],
+        supporters: [
+          { name: 'محمدرضا تقوی', contact: '09351122331', hours: '۱ تا ۲ ساعت' },
+          { name: 'پویا مرادی', contact: '09351122332', hours: '۱ تا ۲ ساعت' },
+          { name: 'ریحانه صالحی', contact: '09351122333', hours: '۳ تا ۵ ساعت' }
+        ],
+        createdAt: Date.now() - 43200000
+      },
+      {
+        title: 'شبکه همسایه‌یاری برای کمک به خرید و کارهای اداری سالمندان تنها',
+        description: 'در مجتمع‌ها و کوچه‌های اطراف، سالمندانی هستند که برای خرید روزمره یا کارهای بانکی و درمانی نیاز به همراهی مطمئن دارند. می‌توانیم یک شبکه داوطلبانه محلی بسازیم.',
+        scope: 'محله یوسف‌آباد / اجتماعی',
+        proposerName: 'الهام کاظمی',
+        proposerContact: '09102233441',
+        proposerHours: '۱ تا ۲ ساعت',
+        upvotes: 9,
+        stage: 1,
+        assignedMentor: 'در انتظار اتصال راهبر',
+        tasks: [
+          { text: 'شناسایی سالمندان نیازمند با کمک مسجد و همسایه‌ها', done: false }
+        ],
+        supporters: [
+          { name: 'الهام کاظمی', contact: '09102233441', hours: '۱ تا ۲ ساعت' },
+          { name: 'سعید فرهادی', contact: '09102233442', hours: '۱ تا ۲ ساعت' }
+        ],
+        createdAt: Date.now() - 21600000
+      }
+    ];
+
+    const SEED_MENTORS = [
+      {
+        name: 'دکتر سارا محمدی',
+        expertise: 'آموزشی',
+        location: 'تهران (حضوری و آنلاین)',
+        hours: '۴ ساعت در هفته',
+        contact: '09120001122',
+        createdAt: Date.now() - 90000000
+      },
+      {
+        name: 'مهندس رضا شجاعی',
+        expertise: 'مدیریت',
+        location: 'آنلاین (سراسر کشور)',
+        hours: '۲ ساعت در هفته',
+        contact: '09120003344',
+        createdAt: Date.now() - 70000000
+      },
+      {
+        name: 'مهندس فاطمه قاسمی',
+        expertise: 'کسب‌وکار',
+        location: 'تهران / شرق',
+        hours: '۴ ساعت در هفته',
+        contact: '09120005566',
+        createdAt: Date.now() - 50000000
+      }
+    ];
+
+    // Helper: Convert English digits to Persian digits
+    function toFaDigits(num) {
+      return String(num).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    }
+
+    // Helper: Escape HTML to prevent XSS
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Helper: Show Persian Toast Notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-navy text-white border-r-4 border-saffron'
+        : type === 'celebrate'
+        ? 'bg-emerald-700 text-white border-r-4 border-saffron'
+        : 'bg-rose-700 text-white border-r-4 border-rose-300';
+
+      toast.className = `pointer-events-auto animate-toast ${bgClass} px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 max-w-md`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s';
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Initialize Firebase with strict auth-first and graceful fallback
+    async function initApp() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          // RULE 3: Authenticate BEFORE any Firestore queries
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          if (currentUser) {
+            useFirebase = true;
+            await seedIfEmpty();
+            subscribeToData();
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Firebase init fallback to in-memory:', err);
+      }
+
+      // Fallback in-memory mode if environment has no Firebase config
+      useFirebase = false;
+      state.concerns = SEED_CONCERNS.map((c, idx) => ({ id: 'local-c-' + idx, ...c }));
+      state.mentors = SEED_MENTORS.map((m, idx) => ({ id: 'local-m-' + idx, ...m }));
+      renderAll();
+    }
+
+    // Seed initial data if Firestore collections are empty
+    async function seedIfEmpty() {
+      if (!useFirebase || !currentUser) return;
+      try {
+        const concernsRef = collection(db, 'artifacts', appId, 'public', 'data', 'concerns');
+        const mentorsRef = collection(db, 'artifacts', appId, 'public', 'data', 'mentors');
+
+        const cSnap = await getDocs(concernsRef);
+        if (cSnap.empty) {
+          for (const item of SEED_CONCERNS) {
+            await addDoc(concernsRef, item);
+          }
+        }
+
+        const mSnap = await getDocs(mentorsRef);
+        if (mSnap.empty) {
+          for (const item of SEED_MENTORS) {
+            await addDoc(mentorsRef, item);
+          }
+        }
+      } catch (err) {
+        console.error('Error seeding data:', err);
+      }
+    }
+
+    // Subscribe to real-time updates (RULE 1 & RULE 2: simple collection queries, sort in JS)
+    function subscribeToData() {
+      if (!useFirebase || !currentUser) return;
+
+      const concernsRef = collection(db, 'artifacts', appId, 'public', 'data', 'concerns');
+      const mentorsRef = collection(db, 'artifacts', appId, 'public', 'data', 'mentors');
+
+      onSnapshot(
+        concernsRef,
+        (snapshot) => {
+          state.concerns = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAll();
+        },
+        (error) => {
+          console.error('Concerns snapshot error:', error);
+        }
+      );
+
+      onSnapshot(
+        mentorsRef,
+        (snapshot) => {
+          state.mentors = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAll();
+        },
+        (error) => {
+          console.error('Mentors snapshot error:', error);
+        }
+      );
+    }
+
+    // Tab Navigation
+    window.switchTab = function(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-navy text-white shadow-sm';
+        } else {
+          btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:bg-cream hover:text-navy';
+        }
+      });
+
+      // Update Mobile Nav styles
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-turquoise bg-turquoise-soft/70';
+        } else {
+          btn.className = 'mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-bold transition text-slate-500';
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // Filter Chips for Wall
+    window.setWallFilter = function(filter) {
+      state.wallFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        if (chip.dataset.filter === filter) {
+          chip.className = 'filter-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition bg-navy text-white';
+        } else {
+          chip.className = 'filter-chip shrink-0 px-4 py-2 rounded-xl text-xs font-bold transition bg-cream text-slate-600 hover:bg-cream-dark';
+        }
+      });
+      renderWall();
+    };
+
+    // Render all views
+    function renderAll() {
+      renderStats();
+      renderWall();
+      renderMentors();
+      renderCores();
+      if (!document.getElementById('admin-panel-modal').classList.contains('hidden')) {
+        renderAdminTables();
+      }
+      if (state.selectedCoreId && !document.getElementById('core-modal').classList.contains('hidden')) {
+        renderCoreModalContent(state.selectedCoreId);
+      }
+    }
+
+    // Update Hero Live Stats
+    function renderStats() {
+      const totalConcerns = state.concerns.length;
+      const totalSupporters = state.concerns.reduce((sum, c) => sum + ((c.supporters && c.supporters.length) || 0), 0);
+      const totalCores = state.concerns.filter(c => ((c.supporters && c.supporters.length) || 0) >= CORE_THRESHOLD).length;
+
+      document.getElementById('stat-concerns').textContent = toFaDigits(totalConcerns);
+      document.getElementById('stat-supporters').textContent = toFaDigits(totalSupporters);
+      document.getElementById('stat-cores').textContent = toFaDigits(totalCores);
+    }
+
+    // Render Live Wall of Concerns
+    window.renderWall = function() {
+      const grid = document.getElementById('concerns-grid');
+      const query = (document.getElementById('wall-search')?.value || '').trim().toLowerCase();
+
+      const filtered = state.concerns.filter(c => {
+        const count = (c.supporters && c.supporters.length) || 0;
+        const isCore = count >= CORE_THRESHOLD;
+        if (state.wallFilter === 'recruiting' && isCore) return false;
+        if (state.wallFilter === 'core' && !isCore) return false;
+        if (query) {
+          const hay = `${c.title} ${c.description} ${c.scope}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-100 shadow-card">
+            <p class="text-slate-500 text-sm font-bold mb-3">دغدغه‌ای با این مشخصات پیدا نشد.</p>
+            <button onclick="switchTab('submit')" class="px-5 py-2.5 rounded-xl bg-turquoise text-white text-xs font-bold">اولین دغدغه را شما ثبت کنید</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const count = (c.supporters && c.supporters.length) || 0;
+        const isCore = count >= CORE_THRESHOLD;
+        const pct = Math.min(100, Math.round((count / CORE_THRESHOLD) * 100));
+        const upvoted = state.upvotedIds.has(c.id);
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-card border ${isCore ? 'border-emerald-200' : 'border-slate-100'} flex flex-col justify-between gap-4 hover:shadow-soft transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-cream text-navy text-[11px] font-bold">
+                  📍 ${escapeHtml(c.scope)}
+                </span>
+                ${isCore
+                  ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">✓ هسته متولد شد!</span>`
+                  : `<span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-saffron-soft text-amber-800 text-[11px] font-bold">در حال جذب هم‌تیمی</span>`
+                }
+              </div>
+
+              <h3 class="font-extrabold text-base text-navy leading-snug mb-2">${escapeHtml(c.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2 mb-3">${escapeHtml(c.description)}</p>
+
+              <div class="text-[11px] text-slate-400 font-medium mb-3">
+                پیشنهاددهنده: <span class="text-slate-600 font-bold">${escapeHtml(c.proposerName)}</span>
+              </div>
+
+              <!-- 5-Person Threshold Progress Bar -->
+              <div class="bg-cream rounded-2xl p-3">
+                <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+                  <span class="text-navy">حد نصاب تولد هسته: ${toFaDigits(count)} از ۵ نفر</span>
+                  <span class="${isCore ? 'text-emerald-700' : 'text-turquoise'}">${toFaDigits(pct)}٪</span>
+                </div>
+                <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${isCore ? 'bg-emerald-500' : 'bg-turquoise'}" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+              <button onclick="handleUpvote('${c.id}')" class="py-2.5 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1.5 ${upvoted ? 'bg-saffron-soft border-saffron text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:bg-cream'}">
+                <span>✋ دغدغه من هم هست</span>
+                <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-navy text-[11px]">${toFaDigits(c.upvotes || 0)}</span>
+              </button>
+              <button onclick="openJoinModal('${c.id}')" class="py-2.5 px-3 rounded-xl bg-navy hover:bg-navy-light text-white text-xs font-extrabold transition flex items-center justify-center gap-1.5 shadow-sm">
+                <span>⚡ پای کارِ حلش هستم</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    };
+
+    // Render Mentors Bank
+    function renderMentors() {
+      const grid = document.getElementById('mentors-grid');
+      if (state.mentors.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center text-sm text-slate-500">هنوز راهبری ثبت‌نام نکرده است.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.mentors.map(m => `
+        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-navy text-saffron flex items-center justify-center font-black text-base shrink-0">
+              ${escapeHtml((m.name || 'ر').trim().charAt(0))}
+            </div>
+            <div>
+              <h3 class="font-extrabold text-sm text-navy">${escapeHtml(m.name)}</h3>
+              <span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-turquoise-soft text-turquoise text-[11px] font-bold">
+                تخصص: ${escapeHtml(m.expertise)}
+              </span>
+            </div>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500 font-medium">
+            <span>📍 ${escapeHtml(m.location)}</span>
+            <span>⏱ ${escapeHtml(m.hours)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Active Cores (5+ supporters)
+    function renderCores() {
+      const grid = document.getElementById('cores-grid');
+      const cores = state.concerns.filter(c => ((c.supporters && c.supporters.length) || 0) >= CORE_THRESHOLD);
+
+      if (cores.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-100">
+            <p class="text-sm font-bold text-slate-500">هنوز دغدغه‌ای به حد نصاب ۵ نفر نرسیده است. از دیوار دغدغه‌ها به یک تیم بپیوندید!</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = cores.map(c => {
+        const stage = c.stage || 1;
+        const count = (c.supporters && c.supporters.length) || 0;
+        return `
+          <div onclick="openCoreModal('${c.id}')" class="cursor-pointer bg-white rounded-3xl p-5 shadow-card border border-emerald-200/80 hover:shadow-soft transition space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">هسته فعال • ${toFaDigits(count)} عضو</span>
+              <span class="text-[11px] font-bold text-slate-500">📍 ${escapeHtml(c.scope)}</span>
+            </div>
+            <div>
+              <h3 class="font-extrabold text-base text-navy mb-1.5">${escapeHtml(c.title)}</h3>
+              <div class="text-xs text-slate-500">راهبر: <strong class="text-navy">${escapeHtml(c.assignedMentor || 'در انتظار اتصال راهبر')}</strong></div>
+            </div>
+
+            <!-- 4-Stage Visual Roadmap -->
+            <div class="grid grid-cols-4 gap-1.5 pt-2">
+              ${STAGE_LABELS.map((label, idx) => {
+                const stepNum = idx + 1;
+                const active = stepNum <= stage;
+                return `
+                  <div class="space-y-1">
+                    <div class="h-1.5 rounded-full ${active ? 'bg-turquoise' : 'bg-slate-200'}"></div>
+                    <div class="text-[10px] leading-tight ${active ? 'text-navy font-bold' : 'text-slate-400'}">${label}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-turquoise">
+              <span>ورود به اتاق عملیات و چک‌لیست</span>
+              <span>←</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Handle New Concern Submission
+    window.handleConcernSubmit = async function(e) {
+      e.preventDefault();
+      const title = document.getElementById('c-title').value.trim();
+      const description = document.getElementById('c-desc').value.trim();
+      const scope = document.getElementById('c-scope').value.trim();
+      const proposerName = document.getElementById('c-name').value.trim();
+      const proposerContact = document.getElementById('c-contact').value.trim();
+      const proposerHours = document.querySelector('input[name="c-hours"]:checked')?.value || '۱ تا ۲ ساعت';
+
+      const newConcern = {
+        title,
+        description,
+        scope,
+        proposerName,
+        proposerContact,
+        proposerHours,
+        upvotes: 1,
+        stage: 1,
+        assignedMentor: 'در انتظار اتصال راهبر',
+        tasks: [
+          { text: 'برگزاری جلسه اول ۳۰ دقیقه‌ای و دقیق‌سازی صورت‌مسئله', done: false },
+          { text: 'انجام پیمایش میدانی کوچک در محله', done: false }
+        ],
+        supporters: [
+          { name: proposerName, contact: proposerContact, hours: proposerHours }
+        ],
+        createdAt: Date.now()
+      };
+
+      try {
+        if (useFirebase && currentUser) {
+          const ref = collection(db, 'artifacts', appId, 'public', 'data', 'concerns');
+          await addDoc(ref, newConcern);
+        } else {
+          state.concerns.unshift({ id: 'local-c-' + Date.now(), ...newConcern });
+          renderAll();
+        }
+        document.getElementById('concern-form').reset();
+        showToast('دغدغه شما با موفقیت روی دیوار زنده ثبت شد!');
+        switchTab('wall');
+      } catch (err) {
+        console.error(err);
+        showToast('خطا در ثبت دغدغه. لطفاً دوباره تلاش کنید.', 'error');
+      }
+    };
+
+    // Handle Resonance Upvote
+    window.handleUpvote = async function(id) {
+      if (state.upvotedIds.has(id)) {
+        showToast('شما قبلاً این دغدغه را تایید کرده‌اید.');
+        return;
+      }
+      const concern = state.concerns.find(c => c.id === id);
+      if (!concern) return;
+
+      state.upvotedIds.add(id);
+      const newUpvotes = (concern.upvotes || 0) + 1;
+
+      try {
+        if (useFirebase && currentUser) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'concerns', id);
+          await updateDoc(docRef, { upvotes: newUpvotes });
+        } else {
+          concern.upvotes = newUpvotes;
+          renderAll();
+        }
+        showToast('همدلی شما ثبت شد!');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Open Join Modal
+    window.openJoinModal = function(id) {
+      const concern = state.concerns.find(c => c.id === id);
+      if (!concern) return;
+      document.getElementById('join-concern-id').value = id;
+      document.getElementById('join-concern-title').textContent = concern.title;
+      document.getElementById('join-modal').classList.remove('hidden');
+    };
+
+    // Handle Join Submission
+    window.handleJoinSubmit = async function(e) {
+      e.preventDefault();
+      const id = document.getElementById('join-concern-id').value;
+      const name = document.getElementById('j-name').value.trim();
+      const contact = document.getElementById('j-contact').value.trim();
+      const hours = document.getElementById('j-hours').value;
+
+      const concern = state.concerns.find(c => c.id === id);
+      if (!concern) return;
+
+      const prevCount = (concern.supporters && concern.supporters.length) || 0;
+      const updatedSupporters = [...(concern.supporters || []), { name, contact, hours }];
+      const newCount = updatedSupporters.length;
+
+      try {
+        if (useFirebase && currentUser) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'concerns', id);
+          await updateDoc(docRef, { supporters: updatedSupporters });
+        } else {
+          concern.supporters = updatedSupporters;
+          renderAll();
+        }
+
+        closeModal('join-modal');
+        e.target.reset();
+
+        if (prevCount < CORE_THRESHOLD && newCount >= CORE_THRESHOLD) {
+          showToast('تبریک! با پیوستن شما این دغدغه به حد نصاب رسید و هسته متولد شد 🎉', 'celebrate');
+        } else {
+          showToast('نام شما به عنوان فرد پای کار این مسئله ثبت شد!');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('خطا در ثبت اطلاعات. لطفاً دوباره تلاش کنید.', 'error');
+      }
+    };
+
+    // Open & Handle Mentor Registration
+    window.openMentorModal = function() {
+      document.getElementById('mentor-modal').classList.remove('hidden');
+    };
+
+    window.handleMentorSubmit = async function(e) {
+      e.preventDefault();
+      const newMentor = {
+        name: document.getElementById('m-name').value.trim(),
+        expertise: document.getElementById('m-expertise').value,
+        location: document.getElementById('m-location').value.trim(),
+        hours: document.getElementById('m-hours').value,
+        contact: document.getElementById('m-contact').value.trim(),
+        createdAt: Date.now()
+      };
+
+      try {
+        if (useFirebase && currentUser) {
+          const ref = collection(db, 'artifacts', appId, 'public', 'data', 'mentors');
+          await addDoc(ref, newMentor);
+        } else {
+          state.mentors.unshift({ id: 'local-m-' + Date.now(), ...newMentor });
+          renderAll();
+        }
+        closeModal('mentor-modal');
+        e.target.reset();
+        showToast('سپاس! اطلاعات شما با موفقیت در بانک راهبران ثبت شد.');
+        switchTab('mentors');
+      } catch (err) {
+        console.error(err);
+        showToast('خطا در ثبت راهبر.', 'error');
+      }
+    };
+
+    // Open Core Operation Room Modal
+    window.openCoreModal = function(id) {
+      state.selectedCoreId = id;
+      renderCoreModalContent(id);
+      document.getElementById('core-modal').classList.remove('hidden');
+    };
+
+    function renderCoreModalContent(id) {
+      const c = state.concerns.find(item => item.id === id);
+      if (!c) return;
+
+      document.getElementById('core-modal-title').textContent = c.title;
+      document.getElementById('core-modal-desc').textContent = c.description;
+      document.getElementById('core-modal-mentor').textContent = c.assignedMentor || 'در انتظار اتصال راهبر';
+      document.getElementById('core-modal-members-count').textContent = `${toFaDigits((c.supporters || []).length)} عضو پای کار`;
+
+      const stage = c.stage || 1;
+      document.getElementById('core-modal-roadmap').innerHTML = STAGE_LABELS.map((lbl, idx) => {
+        const active = (idx + 1) <= stage;
+        return `
+          <div class="p-2 rounded-xl border text-center ${active ? 'bg-turquoise-soft border-turquoise text-navy font-bold' : 'bg-cream border-slate-200 text-slate-400'} text-[11px]">
+            ${lbl}
+          </div>
+        `;
+      }).join('');
+
+      const tasks = c.tasks || [];
+      document.getElementById('core-modal-tasks').innerHTML = tasks.length
+        ? tasks.map((t, idx) => `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-cream border border-slate-200/70 cursor-pointer">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCoreTask('${c.id}', ${idx})" class="w-4 h-4 accent-turquoise rounded" />
+            <span class="text-xs ${t.done ? 'line-through text-slate-400' : 'text-navy font-medium'}">${escapeHtml(t.text)}</span>
+          </label>
+        `).join('')
+        : '<p class="text-xs text-slate-400">هنوز چک‌لیستی ثبت نشده است.</p>';
+    }
+
+    // Toggle task completion inside Operation Room
+    window.toggleCoreTask = async function(concernId, taskIdx) {
+      const c = state.concerns.find(item => item.id === concernId);
+      if (!c || !c.tasks) return;
+
+      const updatedTasks = c.tasks.map((t, idx) => idx === taskIdx ? { ...t, done: !t.done } : t);
+      try {
+        if (useFirebase && currentUser) {
+          const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'concerns', concernId);
+          await updateDoc(docRef, { tasks: updatedTasks });
+        } else {
+          c.tasks = updatedTasks;
+          renderAll();
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Admin Auth & Panel
+    window.openAdminAuthModal = function() {
+      document.getElementById('admin-passcode').value = '';
+      document.getElementById('admin-auth-modal').classList.remove('hidden');
+    };
+
+    window.handleAdminLogin = function(e) {
+      e.preventDefault();
+      const code = document.getElementById('admin-passcode').value.trim();
+      if (code === '1404') {
+        closeModal('admin-auth-modal');
+        renderAdminTables();
+        document.getElementById('admin-panel-modal').classList.remove('hidden');
+        showToast('خوش آمدید! وارد پنل مدیریت شدید.');
+      } else {
+        showToast('رمز عبور اشتباه است.', 'error');
+      }
+    };
+
+    function renderAdminTables() {
+      const cTbody = document.getElementById('admin-concerns-tbody');
+      const mentorOptions = ['در انتظار اتصال راهبر', ...state.mentors.map(m => `${m.name} (${m.expertise})`)];
+
+      cTbody.innerHTML = state.concerns.map(c => {
+        const supportersList = (c.supporters || [])
+          .map(s => `<div class="mb-1">${escapeHtml(s.name)} <span class="text-slate-400" dir="ltr">(${escapeHtml(s.contact)})</span></div>`)
+          .join('');
+
+        return `
+          <tr class="hover:bg-cream/50">
+            <td class="p-2.5">
+              <div class="font-bold text-navy">${escapeHtml(c.title)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(c.scope)}</div>
+            </td>
+            <td class="p-2.5">
+              <div class="font-bold">${escapeHtml(c.proposerName)}</div>
+              <div class="text-[11px] text-turquoise" dir="ltr">${escapeHtml(c.proposerContact)}</div>
+            </td>
+            <td class="p-2.5 text-[11px]">
+              <div class="font-bold text-navy mb-1">تعداد: ${toFaDigits((c.supporters || []).length)} نفر</div>
+              ${supportersList}
+            </td>
+            <td class="p-2.5">
+              <select onchange="adminAssignMentor('${c.id}', this.value)" class="w-full p-1.5 rounded-lg border border-slate-200 bg-cream text-xs">
+                ${mentorOptions.map(opt => `<option value="${escapeHtml(opt)}" ${c.assignedMentor === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`).join('')}
+              </select>
+            </td>
+            <td class="p-2.5">
+              <select onchange="adminUpdateStage('${c.id}', Number(this.value))" class="w-full p-1.5 rounded-lg border border-slate-200 bg-cream text-xs">
+                ${STAGE_LABELS.map((lbl, idx) => `<option value="${idx + 1}" ${(c.stage || 1) === (idx + 1) ? 'selected' : ''}>${lbl}</option>`).join('')}
+              </select>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      const mTbody = document.getElementById('admin-mentors-tbody');
+      mTbody.innerHTML = state.mentors.map(m => `
+        <tr class="hover:bg-cream/50">
+          <td class="p-2.5 font-bold text-navy">${escapeHtml(m.name)}</td>
+          <td class="p-2.5">${escapeHtml(m.expertise)}</td>
+          <td class="p-2.5">${escapeHtml(m.location)}</td>
+          <td class="p-2.5">${escapeHtml(m.hours)}</td>
+          <td class="p-2.5 text-turquoise font-bold" dir="ltr">${escapeHtml(m.contact)}</td>
+        </tr>
+      `).join('');
+    }
+
+    window.adminAssignMentor = async function(id, mentorName) {
+      const c = state.concerns.find(item => item.id === id);
+      if (!c) return;
+      try {
+        if (useFirebase && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'concerns', id), { assignedMentor: mentorName });
+        } else {
+          c.assignedMentor = mentorName;
+          renderAll();
+        }
+        showToast('راهبر هسته با موفقیت به‌روزرسانی شد.');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    window.adminUpdateStage = async function(id, stageNum) {
+      const c = state.concerns.find(item => item.id === id);
+      if (!c) return;
+      try {
+        if (useFirebase && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'concerns', id), { stage: stageNum });
+        } else {
+          c.stage = stageNum;
+          renderAll();
+        }
+        showToast('مرحله هسته با موفقیت تغییر کرد.');
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    // Export CSV with UTF-8 BOM for proper Persian display in Excel
+    window.exportToCSV = function() {
+      const headers = ['عنوان دغدغه', 'محله/حوزه', 'پیشنهاددهنده', 'تماس پیشنهاددهنده', 'تعداد پای کار', 'اسامی و تماس پای کارها', 'راهبر متصل‌شده', 'مرحله'];
+      const rows = state.concerns.map(c => {
+        const supportersStr = (c.supporters || []).map(s => `${s.name} (${s.contact})`).join(' | ');
+        return [
+          c.title,
+          c.scope,
+          c.proposerName,
+          c.proposerContact,
+          (c.supporters || []).length,
+          supportersStr,
+          c.assignedMentor || '',
+          STAGE_LABELS[(c.stage || 1) - 1] || ''
+        ].map(val => `"${String(val || '').replace(/"/g, '""')}"`).join(',');
+      });
+
+      const csvContent = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'masale-az-to-export.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('فایل اکسل (CSV) با موفقیت دانلود شد.');
+    };
+
+    // Close Modal helper
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    // Initialize UI on load
+    window.onload = function() {
+      switchTab('wall');
+      setWallFilter('all');
+      initApp();
+    };
+  </script>
+</body>
+</html>
